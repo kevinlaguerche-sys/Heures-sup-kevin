@@ -478,7 +478,7 @@ function renderTabs(){
   const el = document.getElementById("tabs");
   const selectedYear = DATA[currentMonth].year || 2026;
   el.innerHTML = DATA.map((m,i)=>({m,i})).filter(x=>(x.m.year||2026)===selectedYear)
-    .map(x=>`<button data-i="${x.i}" class="${x.i===currentMonth?'active':''}">${x.m.name.replace(/ \\d{4}$/,"")}</button>`).join("");
+    .map(x=>`<button data-i="${x.i}" class="${x.i===currentMonth?'active':''}">${x.m.name.replace(/ \d{4}$/,"")}</button>`).join("");
   el.querySelectorAll("button").forEach(btn=>{
     btn.addEventListener("click", ()=>{
       currentMonth = Number(btn.dataset.i);
@@ -762,7 +762,7 @@ const EMPLOYEE_NAME = "Kevin La Guerche";
 function drawPdfHeader(doc, month){
   doc.setFontSize(14);
   doc.setFont(undefined,"bold");
-  const monthLabel = month.name.match(/\\d{4}$/) ? month.name : `${month.name} ${month.year||2026}`;
+  const monthLabel = month.name.match(/\d{4}$/) ? month.name : `${month.name} ${month.year||2026}`;
   doc.text(`Heures supplémentaires — ${monthLabel}`, MARGIN, 15);
   doc.setFontSize(10);
   doc.setFont(undefined,"normal");
